@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16            # official PostgreSQL 16 image
+    environment:
+      POSTGRES_DB: booking        # database created on first start
+      POSTGRES_USER: booking
+      POSTGRES_PASSWORD: booking
+    ports:
+      - "5432:5432"               # Mac port 5432 → container port 5432
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # keeps data when the container stops
+
+volumes:
+  pgdata:
